@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.13.0] - 2026-09-30
+
+### Added
+- **Publish the first four CYCLOS LinkedIn posts (first project meeting, FLVS, ASSOC and AFIS spotlights) as English news on every language's news page**
+  - Four English posts in `src/content/news/`, with text verbatim from the tracker: the first line (emoji kept) is the title, the rest is the body, the check-mark lines are a list, and the hashtags are the last line
+  - An excerpt of one or two sentences for each post, taken from its own text
+  - Dates as decided: post 1 takes 2026-06-30 (its planned date); posts 2 and 3 take 2026-08-01 and post 4 takes 2026-09-01 (the first day of their tracker period). Post 3 carries a later time on 2026-08-01, so it lists above post 2
+  - Images resized and re-encoded for the web, without metadata, in `src/assets/news/<slug>/`, each with alt text: post 1's three meeting photos (the first is its list image, the other two follow in the body), the ASSOC graphic on post 3 and the AFIS graphic on post 4
+  - The two placeholder posts stay; no page or component code changes
+
 ## [0.12.0] - 2026-09-30
 
 ### Added
