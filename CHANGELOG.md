@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.0] - 2026-09-30
+
+### Added
+- **The Educational Guide "Cycling for inclusion" is downloadable on the Resources page as PDF slides and full document, in English and Greek**
+  - Four PDFs in `public/documents/`, exported from the partner's source files with PowerPoint and Word: `cyclos-educational-guide-slides-en.pdf`, `cyclos-educational-guide-document-en.pdf`, `cyclos-educational-guide-slides-el.pdf` and `cyclos-educational-guide-document-el.pdf`
+  - On every language's Resources page the Educational Guide card stops saying "Coming Soon" and lists its downloads. Each link is labelled by form (presentation slides or full document) and language, and shows the file type and size
+  - The Greek page offers the Greek guide first and the English one after it; the other four languages offer the English guide
+  - File sizes are read from the files at build time, so the page cannot show a stale size
+  - The card's description loses its "(coming in 2026)" parenthetical in each language
+
 ## [0.13.0] - 2026-09-30
 
 ### Added
