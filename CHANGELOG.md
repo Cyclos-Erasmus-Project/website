@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.6] - 2026-09-30
+
+### Fixed
+- **Language alternates use absolute URLs and every page names its English version as x-default**
+  - `BaseLayout.astro` turns every alternate into an absolute URL on the site (`Astro.site`, `https://cyclos-project.eu`)
+  - Every page adds `<link rel="alternate" hreflang="x-default">` pointing at its English version, which is the `en` alternate of the same set
+  - The post pages keep 0.12.0's rules: an English post shown in another language's chrome keeps its canonical to the English page and names only the languages it exists in (so only `en`, and `x-default` to the same English page)
+  - A page with no English version gets no `x-default`, because it has nothing to point at. No such page exists today; the only one possible is a news post with no English file
+
 ## [0.14.5] - 2026-09-30
 
 ### Fixed
