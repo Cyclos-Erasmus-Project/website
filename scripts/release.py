@@ -3,18 +3,23 @@
 Release workflow script for version bumping and git tagging.
 
 Usage:
-    uv run scripts/release.py [--dry-run]
+    uv run scripts/release.py [--dry-run] [--yes]
 
-This script:
+The git tag is the authoritative version. This script:
 1. Reads current version from latest git tag
-2. Collects unreleased archived changes and their severities
+2. Collects unreleased archived changes (archive folders not in that tag's
+   tree) and their severities
 3. Calculates next version based on highest severity (major > minor > patch)
-4. Creates git tag with new version
-5. Regenerates CHANGELOG.md with new version section
+4. Writes it into package.json and package-lock.json
+5. Regenerates CHANGELOG.md with the new version section
+6. Commits those files as "chore(release): X.Y.Z" and tags that commit
+
+The working tree must be clean, so the tag contains every change it releases.
 """
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -89,29 +94,46 @@ def get_latest_tag() -> tuple[str, datetime] | None:
     return tag_name, tag_date
 
 
+def get_released_archives(tag: str | None) -> set[str]:
+    """Archive folder names present in the tree of a tag."""
+    if not tag:
+        return set()
+
+    result = subprocess.run(
+        ["git", "ls-tree", "--name-only", f"{tag}:openspec/changes/archive"],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        return set()
+
+    return set(result.stdout.split())
+
+
 def get_unreleased_changes(
-    archive_dir: Path, since_date: datetime | None
+    archive_dir: Path, since_tag: str | None
 ) -> list[tuple[str, str]]:
-    """Get archived changes since the last tag. Returns list of (name, severity)."""
+    """Get archived changes not in the last tag. Returns list of (name, severity)."""
     changes = []
 
     if not archive_dir.exists():
         return changes
 
+    released = get_released_archives(since_tag)
+
     for change_dir in archive_dir.iterdir():
         if not change_dir.is_dir():
             continue
 
-        # Parse date from directory name (YYYY-MM-DD-name)
+        # Parse name from directory name (YYYY-MM-DD-name)
         match = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)", change_dir.name)
         if not match:
             continue
 
-        date_str, name = match.groups()
-        change_date = datetime.strptime(date_str, "%Y-%m-%d")
+        _, name = match.groups()
 
-        # Skip if before the last tag
-        if since_date and change_date.date() <= since_date.date():
+        # Skip if already in the last tag
+        if change_dir.name in released:
             continue
 
         # Read severity from proposal.md
@@ -144,6 +166,54 @@ def calculate_highest_severity(changes: list[tuple[str, str]]) -> str:
     return max_severity[1]
 
 
+def working_tree_clean() -> bool:
+    """Whether git reports no uncommitted or untracked files."""
+    result = subprocess.run(
+        ["git", "status", "--porcelain"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return not result.stdout.strip()
+
+
+def set_package_version(version: str) -> bool:
+    """Write the version into package.json and package-lock.json."""
+    npm = shutil.which("npm")
+    if not npm:
+        print("Error: npm not found")
+        return False
+
+    result = subprocess.run(
+        [npm, "version", version, "--no-git-tag-version", "--allow-same-version"],
+        capture_output=True,
+        text=True,
+    )
+
+    if result.returncode != 0:
+        print(f"Error setting package version: {result.stderr}")
+        return False
+
+    print(f"package.json and package-lock.json set to {version}")
+    return True
+
+
+def commit_release(version: str) -> bool:
+    """Commit the release files."""
+    files = ["package.json", "package-lock.json", "CHANGELOG.md"]
+    for cmd in (
+        ["git", "add", *files],
+        ["git", "commit", "-m", f"chore(release): {version}"],
+    ):
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode != 0:
+            print(f"Error running {' '.join(cmd)}: {result.stderr or result.stdout}")
+            return False
+
+    print(f"Committed: chore(release): {version}")
+    return True
+
+
 def create_git_tag(version: str, dry_run: bool = False) -> bool:
     """Create a git tag for the version."""
     tag_name = version
@@ -166,8 +236,8 @@ def create_git_tag(version: str, dry_run: bool = False) -> bool:
     return True
 
 
-def run_changelog_generation(dry_run: bool = False) -> bool:
-    """Run the changelog generation script."""
+def run_changelog_generation(version: str, dry_run: bool = False) -> bool:
+    """Run the changelog generation script, titling unreleased as `version`."""
     script_dir = Path(__file__).parent
     changelog_script = script_dir / "generate_changelog.py"
 
@@ -175,7 +245,7 @@ def run_changelog_generation(dry_run: bool = False) -> bool:
         print(f"Error: Changelog script not found at {changelog_script}")
         return False
 
-    cmd = ["uv", "run", str(changelog_script)]
+    cmd = ["uv", "run", str(changelog_script), "--release", version]
     if dry_run:
         cmd.append("--dry-run")
 
@@ -198,6 +268,12 @@ def main():
         action="store_true",
         help="Show what would happen without making changes",
     )
+    parser.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Do not ask for confirmation",
+    )
     args = parser.parse_args()
 
     # Find project root
@@ -216,12 +292,12 @@ def main():
         current_version = Version.from_string(current_tag)
         print(f"Current version: {current_version} (tagged {tag_date.date()})")
     else:
+        current_tag = None
         current_version = Version(0, 0, 0)
-        tag_date = None
         print("No existing tags found. Starting from 0.0.0")
 
     # Get unreleased changes
-    changes = get_unreleased_changes(archive_dir, tag_date)
+    changes = get_unreleased_changes(archive_dir, current_tag)
 
     if not changes:
         print("\nNo unreleased changes found.")
@@ -234,41 +310,52 @@ def main():
 
     # Calculate next version
     highest_severity = calculate_highest_severity(changes)
-    next_version = current_version.bump(highest_severity)
+    next_version = str(current_version.bump(highest_severity))
 
     print(f"\nHighest severity: {highest_severity}")
     print(f"Next version: {next_version}")
 
     if args.dry_run:
         print("\n[DRY RUN] Would perform the following actions:")
-        print(f"  1. Create git tag: {next_version}")
-        print("  2. Regenerate CHANGELOG.md")
+        print(f"  1. Set package.json and package-lock.json to {next_version}")
+        print(f"  2. Regenerate CHANGELOG.md with a [{next_version}] section")
+        print(f"  3. Commit: chore(release): {next_version}")
+        print(f"  4. Create git tag: {next_version}")
         print("\nChangelog preview:")
-        run_changelog_generation(dry_run=True)
+        run_changelog_generation(next_version, dry_run=True)
         return 0
 
+    if not working_tree_clean():
+        print("\nError: the working tree is not clean. Commit the archived change first.")
+        return 1
+
     # Confirm
-    print("\nProceed with release? [y/N] ", end="")
-    response = input().strip().lower()
-    if response != "y":
-        print("Aborted.")
+    if not args.yes:
+        print("\nProceed with release? [y/N] ", end="")
+        response = input().strip().lower()
+        if response != "y":
+            print("Aborted.")
+            return 1
+
+    if not set_package_version(next_version):
         return 1
 
-    # Create tag
-    if not create_git_tag(str(next_version)):
-        return 1
-
-    # Regenerate changelog
     print("\nRegenerating CHANGELOG.md...")
-    if not run_changelog_generation():
+    if not run_changelog_generation(next_version):
+        return 1
+
+    if not commit_release(next_version):
+        return 1
+
+    if not create_git_tag(next_version):
         return 1
 
     print("\nRelease complete!")
     print(f"  Tag: {next_version}")
+    print(f"  package.json: {next_version}")
     print("  CHANGELOG.md updated")
-    print("\nNext steps:")
-    print("  git push origin --tags")
-    print("  git add CHANGELOG.md && git commit -m 'docs: update changelog'")
+    print("\nNext step, when the release is approved:")
+    print(f"  git push origin main {next_version}")
 
     return 0
 

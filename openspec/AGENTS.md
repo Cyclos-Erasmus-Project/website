@@ -483,23 +483,33 @@ The script:
 3. Groups entries by git tag version
 4. Outputs CHANGELOG.md in Keep a Changelog format
 
+### Which version is authoritative
+The **git tag** is the version of record. `package.json`, `package-lock.json` and `CHANGELOG.md` are derived from it by `scripts/release.py`, so at every release tag all three name the same version. Never bump `package.json` or add a CHANGELOG section by hand, and never release without the script: that is how 0.11.2 ended up in the CHANGELOG with no tag.
+
 ### Release Workflow
 ```bash
-uv run scripts/release.py           # Create new version tag
-uv run scripts/release.py --dry-run # Preview version calculation
+uv run scripts/release.py           # Release (asks for confirmation)
+uv run scripts/release.py --yes     # Release without the prompt
+uv run scripts/release.py --dry-run # Preview version calculation; changes nothing
 ```
 
 The script:
 1. Reads current version from latest git tag
-2. Collects unreleased archived changes and their severities
+2. Collects unreleased archived changes (archive folders not in that tag's tree) and their severities
 3. Calculates next version (highest severity wins: major > minor > patch)
-4. Creates git tag and regenerates CHANGELOG.md
+4. Writes it into `package.json` and `package-lock.json`
+5. Regenerates CHANGELOG.md with a section for the new version
+6. Commits those three files as `chore(release): X.Y.Z` and creates the annotated tag on that commit
+
+It refuses to run on a dirty working tree, so the tag always contains the changes it releases. Several releases can be cut on the same day.
+
+`generate_changelog.py --release X.Y.Z` titles the unreleased entries with a version not yet tagged; the release script uses it before tagging.
 
 ### Workflow Summary
 1. Create and implement change proposals as usual
-2. Archive changes with `openspec archive <id> -y`
+2. Archive changes with `openspec archive <id> -y` and commit
 3. When ready to release, run `uv run scripts/release.py`
-4. Push tags: `git push origin --tags`
+4. Push the branch and the tag: `git push origin main X.Y.Z` (pushing `main` deploys the site)
 
 ## Python Helper Scripts
 

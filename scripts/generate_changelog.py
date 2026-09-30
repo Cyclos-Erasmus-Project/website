@@ -15,6 +15,7 @@ This script:
 import argparse
 import re
 import subprocess
+import sys
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -165,15 +166,51 @@ def get_archived_changes(archive_dir: Path) -> list[ArchivedChange]:
     return sorted(changes, key=lambda c: c.date)
 
 
+def tag_contains_archive(tag: str, archive_dir_name: str) -> bool:
+    """Whether the tree at a tag contains the given archive folder."""
+    result = subprocess.run(
+        [
+            "git",
+            "ls-tree",
+            "--name-only",
+            tag,
+            f"openspec/changes/archive/{archive_dir_name}",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    return result.returncode == 0 and bool(result.stdout.strip())
+
+
+def is_scripted_release(tag: str) -> bool:
+    """Whether release.py cut this tag (it tags a `chore(release): X` commit).
+
+    Such a tag's tree holds every change it releases. Earlier tags were cut
+    by hand and are matched by date only, as they always were.
+    """
+    result = subprocess.run(
+        ["git", "log", "-1", "--format=%s", tag],
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip() == f"chore(release): {tag}"
+
+
 def map_changes_to_versions(
     changes: list[ArchivedChange],
     tags: list[GitTag],
 ) -> dict[str, list[ArchivedChange]]:
-    """Map changes to version numbers based on dates."""
+    """Map changes to version numbers based on dates.
+
+    A change belongs to the first tag dated on or after its archive date,
+    skipping tags cut by release.py whose tree does not contain the archive,
+    so several releases can be cut on one day.
+    """
     version_map: dict[str, list[ArchivedChange]] = {"Unreleased": []}
 
     # Sort tags by date ascending for easier processing
     sorted_tags = sorted(tags, key=lambda t: t.date)
+    scripted = {t.name: is_scripted_release(t.name) for t in sorted_tags}
 
     for change in changes:
         try:
@@ -184,10 +221,14 @@ def map_changes_to_versions(
 
         # Find the first tag after this change
         assigned_version = "Unreleased"
+        archive_name = f"{change.date}-{change.name}"
         for tag in sorted_tags:
-            if tag.date.date() >= change_date.date():
-                assigned_version = tag.name
-                break
+            if tag.date.date() < change_date.date():
+                continue
+            if scripted[tag.name] and not tag_contains_archive(tag.name, archive_name):
+                continue
+            assigned_version = tag.name
+            break
 
         if assigned_version not in version_map:
             version_map[assigned_version] = []
@@ -213,11 +254,13 @@ def generate_changelog(
 
     # Get tag dates for header
     tag_dates = {tag.name: tag.date.strftime("%Y-%m-%d") for tag in tags}
+    tag_times = {tag.name: tag.date.timestamp() for tag in tags}
 
-    # Order: Unreleased first, then versions in descending order
+    # Order: Unreleased first, then versions in descending order (full tag
+    # time, so releases cut on the same day stay in order)
     versions = ["Unreleased"] + sorted(
         [v for v in version_map.keys() if v != "Unreleased"],
-        key=lambda v: tag_dates.get(v, "0000-00-00"),
+        key=lambda v: tag_times.get(v, 0.0),
         reverse=True,
     )
 
@@ -294,7 +337,15 @@ def main():
         action="store_true",
         help="Print to stdout instead of writing to file",
     )
+    parser.add_argument(
+        "--release",
+        metavar="X.Y.Z",
+        help="Title unreleased changes with this version, dated today (used by release.py before tagging)",
+    )
     args = parser.parse_args()
+
+    # CHANGELOG text is UTF-8; a Windows console defaults to cp1252
+    sys.stdout.reconfigure(encoding="utf-8")
 
     # Find project root (where openspec/ directory is)
     script_dir = Path(__file__).parent
@@ -312,6 +363,13 @@ def main():
 
     # Map changes to versions
     version_map = map_changes_to_versions(changes, tags)
+
+    if args.release:
+        version_map[args.release] = version_map.get("Unreleased", [])
+        version_map["Unreleased"] = []
+        tags.append(
+            GitTag(name=args.release, date=datetime.now().astimezone(), commit="")
+        )
 
     # Generate changelog
     changelog = generate_changelog(version_map, tags)

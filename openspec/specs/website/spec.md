@@ -226,7 +226,13 @@ The website project SHALL maintain an automated CHANGELOG.md that documents proj
 #### Scenario: Version grouping via git tags
 - **WHEN** git tags exist (e.g., 0.9.0, 1.0.0)
 - **THEN** the changelog groups entries by the tag that follows each archived change
+- **AND** a tag cut by the release script (its commit is `chore(release): <tag>`) only takes entries whose archive folder is in its tree, so releases cut on the same day each get their own entries
+- **AND** tags cut before the release script tagged its own commit keep date-only matching, so their sections are unchanged
 - **AND** entries without a subsequent tag are grouped under "Unreleased"
+
+#### Scenario: Changelog for a release being cut
+- **WHEN** the changelog generation script is run with `--release X.Y.Z`
+- **THEN** the unreleased entries are written under a `[X.Y.Z]` section dated today instead of "Unreleased"
 
 #### Scenario: Changelog generation
 - **WHEN** the changelog generation script is run
@@ -241,7 +247,7 @@ The website project SHALL maintain an automated CHANGELOG.md that documents proj
 
 ### Requirement: Semantic Version Release Workflow
 
-The website project SHALL support automated version bumping and git tagging based on change severity.
+The website project SHALL support automated version bumping and git tagging based on change severity. The git tag SHALL be the authoritative version; `package.json`, `package-lock.json` and `CHANGELOG.md` SHALL be derived from it by the release script so that all of them name the same version at every tag.
 
 #### Scenario: Severity field in proposals
 - **WHEN** creating a new change proposal
@@ -256,13 +262,24 @@ The website project SHALL support automated version bumping and git tagging base
   - `minor` increments x.Y.0 (new features)
   - `patch` increments x.y.Z (bug fixes, docs)
 
+#### Scenario: Unreleased changes identified by tag contents
+- **WHEN** the release script looks for unreleased archived changes
+- **THEN** a change is unreleased when its archive folder is not present in the tree of the latest tag
+- **AND** a second release cut on the same day as the previous one finds the changes archived since that tag
+
 #### Scenario: Git tag creation
 - **WHEN** the release script completes version calculation
-- **THEN** it creates a git tag with the new version number
+- **THEN** it writes the new version into `package.json` and `package-lock.json`
 - **AND** regenerates CHANGELOG.md with the new version section
+- **AND** commits those files and creates an annotated git tag with the new version number on that commit
+
+#### Scenario: Package, tag and changelog agree
+- **WHEN** any release tag cut by the release script is checked out
+- **THEN** `package.json` declares the tag's version
+- **AND** CHANGELOG.md has a section for that version
 
 #### Scenario: Dry-run mode
 - **WHEN** the release script is run with --dry-run flag
 - **THEN** it displays the calculated version and changes
-- **AND** does not create any git tags or modify files
+- **AND** does not create any git tags or commits, or modify files
 

@@ -210,6 +210,17 @@ The site can be deployed to any static hosting service:
 - **Netlify**: Connect repository and set build command to `npm run build`
 - **Vercel**: Import project and deploy automatically
 
+## Versioning and Releases
+
+The **git tag is the authoritative version**. `package.json`, `package-lock.json` and `CHANGELOG.md` are derived from it by the release script and are never edited by hand:
+
+```bash
+uv run scripts/release.py --dry-run   # preview the next version and CHANGELOG
+uv run scripts/release.py --yes       # bump package files, regenerate CHANGELOG, commit and tag
+```
+
+The next version comes from the `severity` of the OpenSpec changes archived since the last tag. The script needs a clean working tree, so commit the archived change first. Pushing `main` deploys the site through GitHub Actions. See the Changelog and Release Workflow section of [openspec/AGENTS.md](openspec/AGENTS.md).
+
 ## Browser Support
 
 - Chrome (latest)
