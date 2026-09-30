@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.1] - 2026-09-30
+
+### Fixed
+- **README describes the real deployment (GitHub Actions on every push to main publishes the site) and how the Resources page actually works**
+  - README "Deployment": the workflow, its trigger, the custom domain, and that pushing `main` publishes the public site, so a release is tagged locally and pushed only once checked
+  - README "Building for Production": drop the list of hosts the project does not use
+  - README "Adding Content > Resources": where downloadable files go, how a card is added or changed in the five pages, how the Educational Guide's downloads and sizes work, and that the `resources` collection is not read
+  - `openspec/project.md` Tech Stack "Deployment" line: GitHub Pages via GitHub Actions instead of a list of possible hosts
+
 ## [0.14.0] - 2026-09-30
 
 ### Added
