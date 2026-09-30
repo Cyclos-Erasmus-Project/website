@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.12.0] - 2026-09-30
+
+### Added
+- **News pages list posts from the news collection, with English posts shown on every language, and every post has its own page**
+  - Each `/<lang>/news/` page lists that language's posts from the `news` collection, plus every English post with no version in that language (marked as English), newest first, with date, title, excerpt and image; the hard-coded arrays are removed
+  - New static route `src/pages/[lang]/news/[slug].astro` (Astro `getStaticPaths`) renders each post's Markdown with date, author, tags and a link back to the list
+  - The slug is the file name without its language prefix (`en-project-launch.md` gives `project-launch`), so a post has the same path in every language
+  - An English post with no version in a language is also served at that language's path, in English, inside that language's site chrome, with a canonical link to the English page
+  - The language switcher on a post page goes to the same post in the target language when a page exists there, and to that language's news list otherwise
+
 ## [0.11.3] - 2026-09-30
 
 ### Fixed
