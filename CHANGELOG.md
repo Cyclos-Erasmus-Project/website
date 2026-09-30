@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.4] - 2026-09-30
+
+### Fixed
+- **Add astro check as an npm script and run it in CI before the build, so a type error stops a deploy**
+  - `@astrojs/check` as a dev dependency (`typescript` is already one); a `check` script in `package.json` running `astro check`
+  - `.github/workflows/static.yml` runs `npm run check` after `npm ci` and before `npm run build`, so an error fails the job before anything is deployed
+  - Fix the error by declaring `NewsPage` as a `type` alias; this changes no emitted code
+  - Leave the hint (an unused import in pre-existing code, not an error)
+  - README "Available Scripts" lists `npm run check`; "Deployment" names the check step
+
 ## [0.14.3] - 2026-09-30
 
 ### Fixed
