@@ -60,7 +60,7 @@ This static website serves as the public-facing platform to:
 - Shared layouts in `src/layouts/`
 - Reusable components in `src/components/`
 - Static assets in `public/`
-- Content collections for structured content (partners, news, resources)
+- Content collection for news posts (`src/content/news/`); other pages hold their content in the page
 
 ### Folder Structure
 ```

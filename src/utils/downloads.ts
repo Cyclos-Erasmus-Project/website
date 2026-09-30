@@ -1,4 +1,4 @@
-import { statSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { languages, useTranslations, type Language } from '../i18n/translations'
 
@@ -17,6 +17,32 @@ export function fileSize(publicPath: string, lang: Language): string {
   const bytes = statSync(join(process.cwd(), 'public', publicPath)).size
   const mb = (bytes / 1024 / 1024).toLocaleString(lang, { maximumFractionDigits: 1 })
   return `${mb} MB`
+}
+
+const warned = new Set<string>()
+
+/** Whether a file is served from `public/`; a missing one is reported once in the build log */
+export function publicFileExists(publicPath: string): boolean {
+  const exists = existsSync(join(process.cwd(), 'public', publicPath))
+  if (!exists && !warned.has(publicPath)) {
+    warned.add(publicPath)
+    console.warn(`[resources] public${publicPath} is missing: its card is hidden until the file is added`)
+  }
+  return exists
+}
+
+interface ResourceItem {
+  file: string | null
+}
+
+/** Cards whose file is missing are hidden, and so is a category left with no card */
+export function withAvailableFiles<T extends { items: ResourceItem[] }>(categories: T[]): T[] {
+  return categories
+    .map((category) => ({
+      ...category,
+      items: category.items.filter((item) => !item.file || publicFileExists(item.file))
+    }))
+    .filter((category) => category.items.length > 0)
 }
 
 /** The Educational Guide: Greek then English on the Greek page, English elsewhere */

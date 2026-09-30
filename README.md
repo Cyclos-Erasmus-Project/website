@@ -172,12 +172,13 @@ News posts are Markdown files in the `news` content collection (`src/content/new
 
 ### Resources
 
-The Resources page is **not** driven by a content collection. The `resources` collection defined in `src/content/config.ts` is read by no page, and `src/content/resources/` does not exist. Each language's page, `src/pages/<lang>/resources.astro`, holds its cards in a `resources` array (categories, each with `items`).
+The Resources page is not driven by a content collection. Each language's page, `src/pages/<lang>/resources.astro`, holds its cards in a `resources` array (categories, each with `items`).
 
 - **Downloadable files** go in `public/documents/` and are served at `/documents/<file>`. Use a stable name that states the language, e.g. `cyclos-educational-guide-slides-en.pdf`, and keep the name when replacing a file, so links do not break.
 - **Adding or changing a card** means editing the `resources` array in all five pages (`en`, `fr`, `ro`, `de`, `el`), each in its own language. An item has a `title`, `description` and `status` (`"coming"` shows a "Coming Soon" badge and a disabled button; `"available"` with a `file` path shows a single Download button).
 - **Several downloads on one card**: give the item a `downloads` list instead of a `file`, as the Educational Guide does. Its list comes from `getGuideDownloads(lang)` in `src/utils/downloads.ts`, which offers Greek then English on the Greek page and English elsewhere. Each link shows its label, language, `PDF` and a size read from the file at build time, so sizes never need updating by hand. Link labels live in `src/i18n/translations.ts` (`resources.guideSlides`, `resources.guideDocument`).
-- A path that points at a missing file is not caught by the build, so check new links in `dist/` after `npm run build`.
+- **A card whose `file` does not exist under `public/` is not shown**, and a category left with no card is hidden with it. The build logs `[resources] public/... is missing`. So a card can be prepared before its file arrives, and a typo in a path hides the card instead of publishing a broken link.
+- **Project Summary** is such a card: it names `/documents/project-summary.pdf`, which has not been supplied, so the card and its "Project Documents" category are hidden. To bring it back, add the approved PDF as `public/documents/project-summary.pdf` and rebuild. No code change is needed. Do not publish anything from the top-level `documents/` folder without checking what it is.
 
 ## Development Guidelines
 

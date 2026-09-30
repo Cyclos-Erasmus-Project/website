@@ -21,21 +21,6 @@ const newsCollection = defineCollection({
       })
 })
 
-const resourcesCollection = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    lang: z.enum(['en', 'fr', 'ro', 'de', 'el']),
-    category: z.enum(['guide', 'report', 'tool', 'other']),
-    fileUrl: z.string().optional(),
-    fileType: z.string().optional(),
-    fileSize: z.string().optional(),
-    publishDate: z.date().optional()
-  })
-})
-
 export const collections = {
-  news: newsCollection,
-  resources: resourcesCollection
+  news: newsCollection
 }

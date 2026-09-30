@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { useTranslations, type Language } from "../../i18n/translations";
 import resourcesImg from "../../assets/resources.png";
-import { getGuideDownloads } from "../../utils/downloads";
+import { getGuideDownloads, withAvailableFiles } from "../../utils/downloads";
 
 const lang: Language = "el";
 const t = useTranslations(lang);
@@ -85,7 +85,7 @@ const resources = [
         <div class="container-wide">
             <div class="space-y-12">
                 {
-                    resources.map((category) => (
+                    withAvailableFiles(resources).map((category) => (
                         <div>
                             <h2 class="text-2xl font-bold mb-6 flex items-center">
                                 <svg
@@ -228,29 +228,14 @@ const resources = [
                         d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                     ></path>
                 </svg>
-                <h2 class="text-2xl font-bold mb-4">Πόροι Σύντομα Διαθέσιμοι</h2>
+                <h2 class="text-2xl font-bold mb-4">Περισσότεροι Πόροι Σύντομα Διαθέσιμοι</h2>
                 <p class="text-gray-600 mb-6">
                     {t("resources.noResources")} Καθώς το έργο προχωρά στο 30μηνο
-                    χρονοδιάγραμμά του, εκπαιδευτικό υλικό, οδηγοί και ψηφιακά
+                    χρονοδιάγραμμά του, εκπαιδευτικό υλικό και ψηφιακά
                     εργαλεία θα είναι διαθέσιμα εδώ για λήψη.
                 </p>
                 <p class="text-gray-600">Αναμενόμενοι πόροι περιλαμβάνουν:</p>
                 <ul class="text-left max-w-md mx-auto mt-4 space-y-2">
-                    <li class="flex items-center text-gray-600">
-                        <svg
-                            class="w-5 h-5 mr-2 text-lime-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        Εκπαιδευτικός οδηγός σε 5 γλώσσες
-                    </li>
                     <li class="flex items-center text-gray-600">
                         <svg
                             class="w-5 h-5 mr-2 text-lime-500"

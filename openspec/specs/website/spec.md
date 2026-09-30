@@ -153,6 +153,20 @@ The website SHALL provide a resources page for downloadable materials.
 - **WHEN** a downloadable file is added to the site
 - **THEN** it is stored in `public/documents/` under a stable name that states its language
 
+#### Scenario: No link to a missing file
+- **WHEN** a resource card names a file that does not exist under `public/`
+- **THEN** the card is not shown and the build logs a warning naming the file
+- **AND** a category with no card left is not shown
+
+#### Scenario: Downloadable document metadata
+- **WHEN** a PDF is published in `public/documents/`
+- **THEN** it has a Title in its own language, the Author "CYCLOS project", and its language declared
+- **AND** it names no individual or export tool as its author
+
+#### Scenario: Upcoming resources
+- **WHEN** the resources page lists what is still to come
+- **THEN** it does not list a resource that is already downloadable on the page
+
 ### Requirement: Contact Page
 The website SHALL provide a contact page with partner organization contact information.
 
