@@ -63,6 +63,11 @@ The website SHALL support content in 5 languages: English (EN), French (FR), Rom
 - **WHEN** a news list page shows its empty-state line or its "Stay Updated" call to action
 - **THEN** the text comes from `src/i18n/translations.ts` for that language, not from text written into the page
 
+#### Scenario: Language alternates for search engines
+- **WHEN** a page is rendered
+- **THEN** its `hreflang` alternates are absolute URLs on the site's domain, one per language the page exists in
+- **AND** it has an `x-default` alternate pointing at its English version, when one exists
+
 ### Requirement: About Page
 The website SHALL provide an about page explaining the project's background, objectives, and timeline.
 

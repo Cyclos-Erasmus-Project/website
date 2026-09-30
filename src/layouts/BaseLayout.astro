@@ -34,9 +34,13 @@ const currentPath = Astro.url.pathname
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const site = Astro.site ?? Astro.url
 const ogImage = image ? new URL((await getImage({ src: image, width: 1200, format: 'jpg' })).src, site).href : undefined
-const alternateLinks = alternates
-  ? Object.entries(alternates)
-  : Object.keys(languages).map((l) => [l, currentPath.replace(`/${lang}/`, `/${l}/`).replace(`/${lang}`, `/${l}`)])
+// Absolute URLs; x-default is the English version, when the page has one
+const alternateLinks = (
+  alternates
+    ? Object.entries(alternates)
+    : Object.keys(languages).map((l) => [l, currentPath.replace(`/${lang}/`, `/${l}/`).replace(`/${lang}`, `/${l}`)])
+).map(([l, path]) => [l, new URL(path, site).href])
+const xDefault = alternateLinks.find(([l]) => l === 'en')?.[1]
 ---
 
 <!DOCTYPE html>
@@ -56,7 +60,8 @@ const alternateLinks = alternates
     {canonical && <link rel="canonical" href={new URL(canonical, site).href} />}
 
     <!-- Alternate language links -->
-    {alternateLinks.map(([l, path]) => <link rel="alternate" hreflang={l} href={path} />)}
+    {alternateLinks.map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title} | CYCLOS</title>
