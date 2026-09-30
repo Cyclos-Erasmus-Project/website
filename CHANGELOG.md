@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.5] - 2026-09-30
+
+### Fixed
+- **News pages take their empty-state and "Stay Updated" text from translations; the German Resources cards are in German**
+  - New keys `news.checkBackSoon`, `news.stayUpdated` and `news.stayUpdatedText` in all five languages, with each language's current text moved verbatim; the five news pages use them. The visible text does not change
+  - `src/pages/de/resources.astro`: the card array's category headings, titles and descriptions in German. Written into the page array, as the other four languages already do, because no language uses translation keys for these cards. Badges and buttons were already German through keys
+  - No change to the other languages' Resources pages
+
 ## [0.14.4] - 2026-09-30
 
 ### Fixed
