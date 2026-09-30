@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.11.3] - 2026-09-30
+
+### Fixed
+- **Align package.json, git tags and CHANGELOG, tag the missing 0.11.2 release, and make the release script keep all three in step**
+  - Add the missing annotated tag `0.11.2` on `ccb2be8` (the commit that shipped the Romanian diacritics fix), dated 2026-05-28 so the CHANGELOG keeps that date; no existing tag is moved or removed
+  - `scripts/release.py` writes the new version into `package.json` and `package-lock.json`, regenerates the CHANGELOG with the new version section, commits those files as `chore(release): X.Y.Z`, then creates the annotated tag on that commit, so tag, package and CHANGELOG agree at every tag
+  - `scripts/release.py` treats an archived change as unreleased when its folder is not in the latest tag's tree, so several releases on one day work; it gains a `--yes` flag for non-interactive runs
+  - `scripts/generate_changelog.py` only files a change under a script-cut tag when that tag's tree contains its archive, orders sections by full tag time, and gains `--release X.Y.Z` to title unreleased changes with the version being cut; history before this change maps exactly as before
+  - Document in `openspec/AGENTS.md` and `README.md` that the git tag is the authoritative version, and that `package.json` and `CHANGELOG.md` are derived from it by the release script and are never edited by hand
+
 ## [0.11.2] - 2026-05-28
 
 ### Fixed
