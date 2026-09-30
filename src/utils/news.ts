@@ -38,7 +38,8 @@ export async function getNewsForLang(lang: Language): Promise<NewsItem[]> {
   ].sort(byDateDesc)
 }
 
-export interface NewsPage {
+// A type alias, not an interface: Astro's page Props need an index signature
+export type NewsPage = {
   lang: Language
   item: NewsItem
   /** Every language where this post has a page, own translation or English fallback */

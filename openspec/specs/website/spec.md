@@ -366,7 +366,11 @@ The website SHALL be built and published to GitHub Pages by the GitHub Actions w
 
 #### Scenario: Push to main publishes
 - **WHEN** a commit is pushed to `main`
-- **THEN** the workflow runs `npm ci` and `npm run build` and deploys `dist/` to GitHub Pages
+- **THEN** the workflow runs `npm ci`, `npm run check` and `npm run build` and deploys `dist/` to GitHub Pages
+
+#### Scenario: Type error stops the deploy
+- **WHEN** `npm run check` (`astro check`) reports an error
+- **THEN** the workflow fails before the build and nothing is deployed
 
 #### Scenario: Release pushed after checking
 - **WHEN** a release is cut with `scripts/release.py`

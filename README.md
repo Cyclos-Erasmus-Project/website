@@ -79,6 +79,7 @@ Project logo files are located in `/logos/`:
 |---------|-------------|
 | `npm run dev` | Start development server at localhost:4321 |
 | `npm run build` | Build production site to `./dist/` |
+| `npm run check` | Type-check the `.astro` and TypeScript files (`astro check`); CI runs it before every build |
 | `npm run preview` | Preview production build locally |
 | `npm run astro` | Run Astro CLI commands |
 
@@ -221,7 +222,7 @@ npm run preview
 The site is published to **GitHub Pages** by the GitHub Actions workflow [.github/workflows/static.yml](.github/workflows/static.yml). It serves the custom domain in `public/CNAME` (`https://cyclos-project.eu`).
 
 - **Trigger:** every push to `main` (and a manual run from the Actions tab).
-- **Steps:** Node 20, `npm ci`, `npm run build`, then `dist/` is uploaded and deployed to Pages. Runs do not overlap, and a running deploy is never cancelled.
+- **Steps:** Node 20, `npm ci`, `npm run check` (a type error fails the job before anything is built or deployed), `npm run build`, then `dist/` is uploaded and deployed to Pages. Runs do not overlap, and a running deploy is never cancelled.
 - There is no other host, branch or preview environment.
 
 **Pushing `main` publishes the public site.** Cut a release locally (see [Versioning and Releases](#versioning-and-releases)), check it, and only then push the commit and its tag together:
