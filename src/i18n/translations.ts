@@ -108,6 +108,9 @@ export const translations = {
     "news.englishBadge": "English",
     "news.englishNotice": "This post is available in English only.",
     "news.author": "Author",
+    "news.checkBackSoon": "Check back soon for project updates!",
+    "news.stayUpdated": "Stay Updated",
+    "news.stayUpdatedText": "Follow the CYCLOS project progress and receive updates about our activities, events, and resources.",
 
     // Resources
     "resources.title": "Resources",
@@ -263,6 +266,9 @@ export const translations = {
     "news.englishBadge": "Anglais",
     "news.englishNotice": "Cet article est disponible uniquement en anglais.",
     "news.author": "Auteur",
+    "news.checkBackSoon": "Revenez bientot pour les mises a jour du projet !",
+    "news.stayUpdated": "Restez informe",
+    "news.stayUpdatedText": "Suivez l'avancement du projet CYCLOS et recevez des mises a jour sur nos activites, evenements et ressources.",
 
     // Resources
     "resources.title": "Ressources",
@@ -417,6 +423,9 @@ export const translations = {
     "news.englishBadge": "Engleză",
     "news.englishNotice": "Acest articol este disponibil doar în limba engleză.",
     "news.author": "Autor",
+    "news.checkBackSoon": "Reveniți în curând pentru actualizări ale proiectului!",
+    "news.stayUpdated": "Rămâneți la curent",
+    "news.stayUpdatedText": "Urmăriți progresul proiectului CYCLOS și primiți actualizări despre activitățile, evenimentele și resursele noastre.",
 
     // Resources
     "resources.title": "Resurse",
@@ -572,6 +581,9 @@ export const translations = {
     "news.englishBadge": "Englisch",
     "news.englishNotice": "Dieser Beitrag ist nur auf Englisch verfügbar.",
     "news.author": "Autor",
+    "news.checkBackSoon": "Schauen Sie bald wieder vorbei für Projektupdates!",
+    "news.stayUpdated": "Bleiben Sie informiert",
+    "news.stayUpdatedText": "Verfolgen Sie den Fortschritt des CYCLOS-Projekts und erhalten Sie Updates zu unseren Aktivitäten, Veranstaltungen und Ressourcen.",
 
     // Resources
     "resources.title": "Ressourcen",
@@ -727,6 +739,9 @@ export const translations = {
     "news.englishBadge": "Αγγλικά",
     "news.englishNotice": "Αυτή η ανάρτηση είναι διαθέσιμη μόνο στα αγγλικά.",
     "news.author": "Συντάκτης",
+    "news.checkBackSoon": "Ελέγξτε ξανά σύντομα για ενημερώσεις του έργου!",
+    "news.stayUpdated": "Μείνετε Ενημερωμένοι",
+    "news.stayUpdatedText": "Ακολουθήστε την πρόοδο του έργου CYCLOS και λάβετε ενημερώσεις για τις δραστηριότητες, τις εκδηλώσεις και τους πόρους μας.",
 
     // Resources
     "resources.title": "Πόροι",

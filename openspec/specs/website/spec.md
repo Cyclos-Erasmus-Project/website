@@ -59,6 +59,10 @@ The website SHALL support content in 5 languages: English (EN), French (FR), Rom
 - **THEN** all UI labels and body text display the correct language-specific diacritics (e.g., "Lucrăm împreună în toată Europa", "Domenii de expertiză")
 - **AND** no plain-ASCII substitutions of accented characters remain in the translated strings
 
+#### Scenario: News page fixed text from translations
+- **WHEN** a news list page shows its empty-state line or its "Stay Updated" call to action
+- **THEN** the text comes from `src/i18n/translations.ts` for that language, not from text written into the page
+
 ### Requirement: About Page
 The website SHALL provide an about page explaining the project's background, objectives, and timeline.
 
