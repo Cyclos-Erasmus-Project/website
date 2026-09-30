@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.3] - 2026-09-30
+
+### Fixed
+- **Guide PDFs get a title, a neutral author and the right language; the Resources page stops announcing the guide as coming and hides the Project Summary card until its file exists; the unused resources collection is removed**
+  - Guide PDFs, metadata only, with page content untouched and streams copied, not re-encoded:
+  - a Title in each file's language
+  - Author "CYCLOS project" in Info and XMP
+  - the personal and tool names removed
+  - Greek files get catalog `/Lang` `el`
+
 ## [0.14.2] - 2026-09-30
 
 ### Fixed
