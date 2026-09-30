@@ -40,7 +40,7 @@ This static website serves as the public-facing platform to:
 - **Framework**: Astro (static site generator)
 - **Styling**: Tailwind CSS
 - **Languages**: TypeScript, HTML, CSS
-- **Deployment**: Static hosting (GitHub Pages, Netlify, or Vercel)
+- **Deployment**: GitHub Pages, built and published by GitHub Actions (`.github/workflows/static.yml`) on every push to `main`
 - **Content**: Markdown for content pages
 - **Internationalization**: i18n support for 5 languages (EN, FR, RO, DE, EL)
 

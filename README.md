@@ -172,7 +172,12 @@ News posts are Markdown files in the `news` content collection (`src/content/new
 
 ### Resources
 
-Resources follow the same pattern in `src/content/resources/[lang]/`.
+The Resources page is **not** driven by a content collection. The `resources` collection defined in `src/content/config.ts` is read by no page, and `src/content/resources/` does not exist. Each language's page, `src/pages/<lang>/resources.astro`, holds its cards in a `resources` array (categories, each with `items`).
+
+- **Downloadable files** go in `public/documents/` and are served at `/documents/<file>`. Use a stable name that states the language, e.g. `cyclos-educational-guide-slides-en.pdf`, and keep the name when replacing a file, so links do not break.
+- **Adding or changing a card** means editing the `resources` array in all five pages (`en`, `fr`, `ro`, `de`, `el`), each in its own language. An item has a `title`, `description` and `status` (`"coming"` shows a "Coming Soon" badge and a disabled button; `"available"` with a `file` path shows a single Download button).
+- **Several downloads on one card**: give the item a `downloads` list instead of a `file`, as the Educational Guide does. Its list comes from `getGuideDownloads(lang)` in `src/utils/downloads.ts`, which offers Greek then English on the Greek page and English elsewhere. Each link shows its label, language, `PDF` and a size read from the file at build time, so sizes never need updating by hand. Link labels live in `src/i18n/translations.ts` (`resources.guideSlides`, `resources.guideDocument`).
+- A path that points at a missing file is not caught by the build, so check new links in `dist/` after `npm run build`.
 
 ## Development Guidelines
 
@@ -202,7 +207,7 @@ Every page must include:
 npm run build
 ```
 
-This generates a static site in the `./dist/` directory, ready for deployment to any static hosting provider (GitHub Pages, Netlify, Vercel, etc.).
+This generates the static site in the `./dist/` directory. The same command runs in CI before each deployment (see [Deployment](#deployment)).
 
 ### Preview Production Build
 
@@ -212,11 +217,17 @@ npm run preview
 
 ## Deployment
 
-The site can be deployed to any static hosting service:
+The site is published to **GitHub Pages** by the GitHub Actions workflow [.github/workflows/static.yml](.github/workflows/static.yml). It serves the custom domain in `public/CNAME` (`https://cyclos-project.eu`).
 
-- **GitHub Pages**: Push to `gh-pages` branch or use GitHub Actions
-- **Netlify**: Connect repository and set build command to `npm run build`
-- **Vercel**: Import project and deploy automatically
+- **Trigger:** every push to `main` (and a manual run from the Actions tab).
+- **Steps:** Node 20, `npm ci`, `npm run build`, then `dist/` is uploaded and deployed to Pages. Runs do not overlap, and a running deploy is never cancelled.
+- There is no other host, branch or preview environment.
+
+**Pushing `main` publishes the public site.** Cut a release locally (see [Versioning and Releases](#versioning-and-releases)), check it, and only then push the commit and its tag together:
+
+```bash
+git push origin main X.Y.Z
+```
 
 ## Versioning and Releases
 
