@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { useTranslations, type Language } from "../../i18n/translations";
 import resourcesImg from "../../assets/resources.png";
+import { getGuideDownloads } from "../../utils/downloads";
 
 const lang: Language = "ro";
 const t = useTranslations(lang);
@@ -14,9 +15,10 @@ const resources = [
             {
                 title: "Ghid educațional",
                 description:
-                    "Ghid cuprinzător privind ciclismul pentru incluziune (disponibil în 2026)",
-                status: "coming",
+                    "Ghid cuprinzător privind ciclismul pentru incluziune",
+                status: "available",
                 file: null,
+                downloads: getGuideDownloads(lang),
             },
             {
                 title: "Module de formare",
@@ -132,7 +134,44 @@ const resources = [
                                         <p class="text-gray-600 text-sm mb-4">
                                             {item.description}
                                         </p>
-                                        {item.status === "available" &&
+                                        {"downloads" in item && item.downloads ? (
+                                            <ul class="space-y-2">
+                                                {item.downloads.map((d) => (
+                                                    <li>
+                                                        <a
+                                                            href={d.href}
+                                                            hreflang={d.lang}
+                                                            type="application/pdf"
+                                                            download
+                                                            class="flex items-start gap-3 rounded-lg border border-gray-200 px-3 py-2 hover:border-lime-500 hover:bg-lime-50"
+                                                        >
+                                                            <svg
+                                                                class="w-5 h-5 mt-0.5 flex-shrink-0 text-lime-600"
+                                                                fill="none"
+                                                                viewBox="0 0 24 24"
+                                                                stroke="currentColor"
+                                                                aria-hidden="true"
+                                                            >
+                                                                <path
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    stroke-width="2"
+                                                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                                                />
+                                                            </svg>
+                                                            <span>
+                                                                <span class="block text-sm font-medium text-gray-900">
+                                                                    {d.label}
+                                                                </span>
+                                                                <span class="block text-xs text-gray-500">
+                                                                    <span lang={d.lang}>{d.langName}</span> · {d.type} · {d.size}
+                                                                </span>
+                                                            </span>
+                                                        </a>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : item.status === "available" &&
                                         item.file ? (
                                             <a
                                                 href={item.file}

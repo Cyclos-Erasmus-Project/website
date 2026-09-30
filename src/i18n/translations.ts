@@ -117,6 +117,8 @@ export const translations = {
     "resources.noResources":
       "Resources will be available as the project progresses.",
     "resources.comingSoon": "Coming Soon",
+    "resources.guideSlides": "Presentation (slides)",
+    "resources.guideDocument": "Full guide (document)",
 
     // Contact
     "contact.title": "Contact Us",
@@ -270,6 +272,8 @@ export const translations = {
     "resources.noResources":
       "Les ressources seront disponibles au fur et à mesure de l'avancement du projet.",
     "resources.comingSoon": "Bientôt disponible",
+    "resources.guideSlides": "Présentation (diapositives)",
+    "resources.guideDocument": "Guide complet (document)",
 
     // Contact
     "contact.title": "Nous contacter",
@@ -422,6 +426,8 @@ export const translations = {
     "resources.noResources":
       "Resursele vor fi disponibile pe măsură ce proiectul avansează.",
     "resources.comingSoon": "În curând",
+    "resources.guideSlides": "Prezentare (diapozitive)",
+    "resources.guideDocument": "Ghid complet (document)",
 
     // Contact
     "contact.title": "Contactează-ne",
@@ -575,6 +581,8 @@ export const translations = {
     "resources.noResources":
       "Ressourcen werden verfügbar sein, wenn das Projekt voranschreitet.",
     "resources.comingSoon": "Demnächst",
+    "resources.guideSlides": "Präsentation (Folien)",
+    "resources.guideDocument": "Vollständiger Leitfaden (Dokument)",
 
     // Contact
     "contact.title": "Kontakt",
@@ -727,6 +735,8 @@ export const translations = {
     "resources.noResources":
       "Οι πόροι θα είναι διαθέσιμοι καθώς το έργο προχωρά.",
     "resources.comingSoon": "Σύντομα Διαθέσιμο",
+    "resources.guideSlides": "Παρουσίαση (διαφάνειες)",
+    "resources.guideDocument": "Πλήρης οδηγός (έγγραφο)",
 
     // Contact
     "contact.title": "Επικοινωνήστε Μαζί Μας",
