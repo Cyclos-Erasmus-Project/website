@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.7] - 2026-09-30
+
+### Fixed
+- **Restore the French accents in the news page's empty-state line and "Restez informé" call to action**
+  - French values only:
+  - `news.checkBackSoon`: "Revenez bientôt pour les mises à jour du projet !"
+  - `news.stayUpdated`: "Restez informé"
+  - `news.stayUpdatedText`: "Suivez l'avancement du projet CYCLOS et recevez des mises à jour sur nos activités, événements et ressources."
+  - I checked the other French strings added or changed this sprint (news UI labels, guide download labels, Resources description, paragraph and heading), and all of them already carry their accents
+
 ## [0.14.6] - 2026-09-30
 
 ### Fixed
