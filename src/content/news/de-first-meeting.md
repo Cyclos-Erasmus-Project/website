@@ -11,5 +11,4 @@ Das CYCLOS-Konsortium freut sich, das erste transnationale Partnerschaftstreffen
 ## Ziele des Treffens
 
 - Offizieller Start der Projektaktivitäten
-- Festlegung detaillierter Zeitpläne für jedes Arbeitspaket
 - Definition von Rollen und Verantwortlichkeiten

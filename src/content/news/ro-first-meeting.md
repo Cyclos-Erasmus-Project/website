@@ -11,5 +11,4 @@ Consorțiul CYCLOS anunță prima întâlnire transnațională de parteneriat, p
 ## Obiectivele Întâlnirii
 
 - Lansarea oficială a activităților proiectului
-- Stabilirea calendarelor pentru fiecare pachet de lucru
 - Definirea rolurilor și responsabilităților
