@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.14.2] - 2026-09-30
+
+### Fixed
+- **Remove the superseded first-meeting announcement and make the ASSOC group photo the cover of the first project meeting post**
+  - Delete `src/content/news/{en,fr,ro,de,el}-first-meeting.md`; the `project-launch` placeholder stays; the post has no images to remove
+  - `en-first-project-meeting.md`: the cover becomes the group photo outside the ASSOC building (source `…1783598290548`); the "Work Package 2" photo (`…1783598290328`) and then the meeting-table photo (`…1783598290566`) follow in the body; alt texts updated so each describes its own photo
+
 ## [0.14.1] - 2026-09-30
 
 ### Fixed
