@@ -56,7 +56,7 @@ The website SHALL support content in 5 languages: English (EN), French (FR), Rom
 
 #### Scenario: Language-specific diacritics
 - **WHEN** a user views translated pages that use a language with diacritics (e.g., Romanian /ro/)
-- **THEN** all UI labels and body text display the correct language-specific diacritics (e.g., "Lucrăm împreună în toată Europa", "Domenii de expertiză")
+- **THEN** all UI labels and body text display the correct language-specific diacritics (e.g., "Lucrăm împreună în toată Europa", "Domenii de expertiză", French "Restez informé", "mises à jour")
 - **AND** no plain-ASCII substitutions of accented characters remain in the translated strings
 
 #### Scenario: News page fixed text from translations

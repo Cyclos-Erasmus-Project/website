@@ -266,9 +266,9 @@ export const translations = {
     "news.englishBadge": "Anglais",
     "news.englishNotice": "Cet article est disponible uniquement en anglais.",
     "news.author": "Auteur",
-    "news.checkBackSoon": "Revenez bientot pour les mises a jour du projet !",
-    "news.stayUpdated": "Restez informe",
-    "news.stayUpdatedText": "Suivez l'avancement du projet CYCLOS et recevez des mises a jour sur nos activites, evenements et ressources.",
+    "news.checkBackSoon": "Revenez bientôt pour les mises à jour du projet !",
+    "news.stayUpdated": "Restez informé",
+    "news.stayUpdatedText": "Suivez l'avancement du projet CYCLOS et recevez des mises à jour sur nos activités, événements et ressources.",
 
     // Resources
     "resources.title": "Ressources",
