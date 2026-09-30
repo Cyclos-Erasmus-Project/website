@@ -104,6 +104,10 @@ export const translations = {
     "news.subtitle": "Stay informed about the latest project developments",
     "news.readMore": "Read More",
     "news.noNews": "No news articles available yet.",
+    "news.backToNews": "Back to News",
+    "news.englishBadge": "English",
+    "news.englishNotice": "This post is available in English only.",
+    "news.author": "Author",
 
     // Resources
     "resources.title": "Resources",
@@ -253,6 +257,10 @@ export const translations = {
     "news.subtitle": "Suivez l'avancée du projet CYCLOS en temps réel",
     "news.readMore": "Lire la suite",
     "news.noNews": "Aucun article disponible pour le moment.",
+    "news.backToNews": "Retour aux actualités",
+    "news.englishBadge": "Anglais",
+    "news.englishNotice": "Cet article est disponible uniquement en anglais.",
+    "news.author": "Auteur",
 
     // Resources
     "resources.title": "Ressources",
@@ -401,6 +409,10 @@ export const translations = {
     "news.subtitle": "Rămâi informat despre ultimele evoluții ale proiectului",
     "news.readMore": "Citește mai mult",
     "news.noNews": "Nu există încă articole de știri disponibile.",
+    "news.backToNews": "Înapoi la știri",
+    "news.englishBadge": "Engleză",
+    "news.englishNotice": "Acest articol este disponibil doar în limba engleză.",
+    "news.author": "Autor",
 
     // Resources
     "resources.title": "Resurse",
@@ -550,6 +562,10 @@ export const translations = {
       "Bleiben Sie über die neuesten Projektentwicklungen informiert",
     "news.readMore": "Weiterlesen",
     "news.noNews": "Noch keine Nachrichtenartikel verfügbar.",
+    "news.backToNews": "Zurück zu den Neuigkeiten",
+    "news.englishBadge": "Englisch",
+    "news.englishNotice": "Dieser Beitrag ist nur auf Englisch verfügbar.",
+    "news.author": "Autor",
 
     // Resources
     "resources.title": "Ressourcen",
@@ -699,6 +715,10 @@ export const translations = {
       "Μείνετε ενημερωμένοι για τις τελευταίες εξελίξεις του έργου",
     "news.readMore": "Διαβάστε Περισσότερα",
     "news.noNews": "Δεν υπάρχουν ακόμη διαθέσιμα άρθρα νέων.",
+    "news.backToNews": "Επιστροφή στα Νέα",
+    "news.englishBadge": "Αγγλικά",
+    "news.englishNotice": "Αυτή η ανάρτηση είναι διαθέσιμη μόνο στα αγγλικά.",
+    "news.author": "Συντάκτης",
 
     // Resources
     "resources.title": "Πόροι",

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets'
+import { useTranslations, type Language } from '../i18n/translations'
+import { formatNewsDate, type NewsItem } from '../utils/news'
+
+interface Props {
+  item: NewsItem
+  lang: Language
+}
+
+const { item, lang } = Astro.props
+const { data } = item.entry
+const t = useTranslations(lang)
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const href = `${base}/${lang}/news/${item.slug}/`
+const contentLang = item.isFallback ? data.lang : undefined
+---
+
+<article class="card hover:shadow-lg transition-shadow">
+  {data.image ? (
+    <Image src={data.image} alt={data.imageAlt ?? ''} width={800} class="h-48 w-full object-cover" />
+  ) : (
+    <div class="h-48 bg-gradient-to-br from-lime-100 to-blue-100 flex items-center justify-center">
+      <svg class="w-16 h-16 text-lime-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+      </svg>
+    </div>
+  )}
+  <div class="p-6">
+    <div class="flex items-center gap-2">
+      <time class="text-sm text-gray-500" datetime={data.date.toISOString()}>
+        {formatNewsDate(data.date, lang)}
+      </time>
+      {item.isFallback && (
+        <span class="text-xs font-medium uppercase tracking-wide text-blue-700 bg-blue-50 rounded px-2 py-0.5">
+          {t('news.englishBadge')}
+        </span>
+      )}
+    </div>
+    <h2 class="text-xl font-semibold mt-2 mb-3" lang={contentLang}>
+      <a href={href} class="hover:text-lime-600 transition-colors">
+        {data.title}
+      </a>
+    </h2>
+    <p class="text-gray-600 mb-4" lang={contentLang}>{data.excerpt}</p>
+    <a href={href} class="text-lime-600 font-medium hover:text-lime-700 inline-flex items-center">
+      {t('news.readMore')}
+      <span class="sr-only">: {data.title}</span>
+      <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</article>

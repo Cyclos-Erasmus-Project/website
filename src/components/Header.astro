@@ -6,9 +6,10 @@ import logo from '../assets/logo.jpg'
 interface Props {
   lang: Language
   currentPath: string
+  languagePaths?: Partial<Record<Language, string>>
 }
 
-const { lang, currentPath } = Astro.props
+const { lang, currentPath, languagePaths } = Astro.props
 const t = useTranslations(lang)
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
@@ -59,7 +60,7 @@ function isActive(href: string): boolean {
 
       <!-- Language Switcher & Mobile Menu Button -->
       <div class="flex items-center space-x-2">
-        <LanguageSwitcher lang={lang} currentPath={currentPath} />
+        <LanguageSwitcher lang={lang} currentPath={currentPath} languagePaths={languagePaths} />
 
         <!-- Mobile Menu Button -->
         <button

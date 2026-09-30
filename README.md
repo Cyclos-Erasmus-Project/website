@@ -148,19 +148,27 @@ Translations are managed in `src/i18n/translations.ts`. To add or modify transla
 
 ### News Articles
 
-News articles use Astro's Content Collections. To add a new article:
+News posts are Markdown files in the `news` content collection (`src/content/news/`). Adding a post needs no code change: the news list of each language and a page per post at `/<lang>/news/<slug>/` are generated at build time.
 
-1. Create a new `.md` file in `src/content/news/[lang]/`
-2. Include required frontmatter:
+1. Name the file `<lang>-<slug>.md`, e.g. `en-first-project-meeting.md`. The slug is the file name without the language prefix. Use the **same slug in every language** a post is translated into, so the language switcher can move between versions.
+2. Add the frontmatter (schema in `src/content/config.ts`):
    ```markdown
    ---
    title: "Article Title"
-   description: "Brief description"
-   pubDate: 2025-01-15
+   date: 2026-06-30            # newest first; add a time (2026-06-30T12:00:00Z) to order posts of the same day
+   excerpt: "One or two sentences shown on the list and used as the page's meta and Open Graph description."
+   lang: en                    # en | fr | ro | de | el, matching the file prefix
+   image: ../../assets/news/first-project-meeting/photo-1.jpg   # optional, list and post image
+   imageAlt: "What the image shows"                               # required when image is set
+   author: "Name"              # optional
+   tags: ["meeting", "partnership"]   # optional
    ---
-   
-   Article content here...
+
+   Post body in Markdown...
    ```
+3. **Images** for a post go in `src/assets/news/<slug>/`. Reference them from `image` in the frontmatter, or in the body with a relative path, e.g. `![Partners at the meeting](../../assets/news/first-project-meeting/photo-2.jpg)`. Astro resizes them and converts them to WebP at build time, so add them at full size. Every image needs alt text.
+4. **Fewer than five languages:** a post appears on the news list of each language it has a file for. An **English** post also appears on every other language's list, marked as English, and is readable at that language's path in English, with a canonical link to the English page. A post in another language with no English version appears only in its own language. On a post page, the language switcher goes to the same post where it has a page, and otherwise to that language's news list.
+5. Run `npm run build`. A frontmatter error, a missing image or a missing `imageAlt` fails the build and names the file.
 
 ### Resources
 

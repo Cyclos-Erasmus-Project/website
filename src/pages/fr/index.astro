@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { useTranslations, type Language } from "../../i18n/translations";
-import { getCollection } from "astro:content";
+import { formatNewsDate, getNewsForLang } from "../../utils/news";
 import assocLogo from "../../assets/assoc.png";
 import cslLogo from "../../assets/cssa.png";
 import afisLogo from "../../assets/afis.png";
@@ -51,19 +51,8 @@ const partners = [
     },
 ];
 
-// Get latest news for this language
-const allNews = await getCollection("news", ({ data }) => data.lang === lang);
-const latestNews = allNews
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-    .slice(0, 3);
-
-function formatDate(date: Date): string {
-    return date.toLocaleDateString(lang, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-    });
-}
+// Latest news: this language's posts plus English posts it has no version of
+const latestNews = (await getNewsForLang(lang)).slice(0, 3);
 ---
 
 <BaseLayout title={t("nav.home")} lang={lang}>
@@ -264,7 +253,7 @@ function formatDate(date: Date): string {
             {
                 latestNews.length > 0 ? (
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {latestNews.map((item) => (
+                        {latestNews.map(({ entry: item, slug, isFallback }) => (
                             <article class="card hover:shadow-lg transition-shadow">
                                 <div class="h-40 bg-gradient-to-br from-lime-100 to-blue-100 flex items-center justify-center">
                                     <svg
@@ -286,17 +275,17 @@ function formatDate(date: Date): string {
                                         class="text-sm text-gray-500"
                                         datetime={item.data.date.toISOString()}
                                     >
-                                        {formatDate(item.data.date)}
+                                        {formatNewsDate(item.data.date, lang)}
                                     </time>
-                                    <h3 class="text-lg font-semibold mt-2 mb-3">
+                                    <h3 class="text-lg font-semibold mt-2 mb-3" lang={isFallback ? "en" : undefined}>
                                         <a
-                                            href={`${base}/${lang}/news/`}
+                                            href={`${base}/${lang}/news/${slug}/`}
                                             class="hover:text-blue-500 transition-colors"
                                         >
                                             {item.data.title}
                                         </a>
                                     </h3>
-                                    <p class="text-gray-600 text-sm line-clamp-3">
+                                    <p class="text-gray-600 text-sm line-clamp-3" lang={isFallback ? "en" : undefined}>
                                         {item.data.excerpt}
                                     </p>
                                 </div>
