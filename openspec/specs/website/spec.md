@@ -154,13 +154,17 @@ The website SHALL provide a resources page for downloadable materials.
 - **AND** each download is labelled so a reader can tell the slides from the full text, and shows its language, file type and size
 
 #### Scenario: Guide language per page
-- **WHEN** the resources page is in Greek
-- **THEN** the Greek guide is offered first, followed by the English guide
+- **WHEN** the resources page is in a language the guide has been translated into (Greek, French, Romanian)
+- **THEN** the guide in that language is offered first, followed by the English guide
 - **AND** on every other language's page the English guide is offered
 
 #### Scenario: Download file location
 - **WHEN** a downloadable file is added to the site
 - **THEN** it is stored in `public/documents/` under a stable name that states its language
+
+#### Scenario: Download size
+- **WHEN** a PDF is published in `public/documents/`
+- **THEN** it is no larger than 10 MB, its images recompressed where needed to stay under that
 
 #### Scenario: No link to a missing file
 - **WHEN** a resource card names a file that does not exist under `public/`

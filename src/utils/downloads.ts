@@ -45,11 +45,14 @@ export function withAvailableFiles<T extends { items: ResourceItem[] }>(categori
     .filter((category) => category.items.length > 0)
 }
 
-/** The Educational Guide: Greek then English on the Greek page, English elsewhere */
+/** Languages the guide has been translated into, besides English */
+const guideTranslations: Language[] = ['el', 'fr', 'ro']
+
+/** The Educational Guide: the page's language then English where a translation exists, English elsewhere */
 export function getGuideDownloads(lang: Language): Download[] {
   const t = useTranslations(lang)
   const base = import.meta.env.BASE_URL.replace(/\/$/, '')
-  const fileLangs: Language[] = lang === 'el' ? ['el', 'en'] : ['en']
+  const fileLangs: Language[] = guideTranslations.includes(lang) ? [lang, 'en'] : ['en']
   const forms = [
     { form: 'slides', label: t('resources.guideSlides') },
     { form: 'document', label: t('resources.guideDocument') }
