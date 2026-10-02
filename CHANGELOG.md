@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.15.0] - 2026-10-02
+
+### Added
+- **The Educational Guide is downloadable in French and Romanian, slides and full document, on the French and Romanian Resources pages**
+  - Four new PDFs in `public/documents/`, named as the English and Greek ones are: `cyclos-educational-guide-slides-fr.pdf`, `cyclos-educational-guide-document-fr.pdf`, `cyclos-educational-guide-slides-ro.pdf`, `cyclos-educational-guide-document-ro.pdf`
+  - Slides exported with PowerPoint, the Romanian document with Word, as for English and Greek
+  - The French document is the partner's PDF. It is not regenerated. At 24 MB it is about three times the largest file the site already serves, so its images are recompressed (lossless photos re-encoded as JPEG at the same pixel size); page text and vector content are kept
+  - The partner's PDF was printed from Word with the review pane showing: a grey markup band on the right of every page, with three editorial comments on pages 41 and 61. Decided by Stavros Pitoglou on 2026-10-02: crop the pane off. Each page's CropBox ends at 413 pt, just past the CYCLOS header logo, and the strip of pane left inside it is painted white. The pages become 413 × 842 pt instead of A4 and keep their text at the size the partner printed it. The comments are no longer visible but their text stays in the file
+  - Any file over 10 MB has its images recompressed, and the report states the final size of each
+
 ## [0.14.7] - 2026-09-30
 
 ### Fixed
