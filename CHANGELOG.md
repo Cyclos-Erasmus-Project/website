@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.16.0] - 2026-10-07
+
+### Added
+- **Each Educational Guide download on the Resources pages is counted in GoatCounter as a click event, one event name per file**
+  - `Download` (in `src/utils/downloads.ts`) gains `event` and `eventTitle`, set by `getGuideDownloads`:
+  - `event`: `download-educational-guide-<form>-<file language>`, e.g. `download-educational-guide-slides-en`. Built from the file, not from the page, so the same PDF linked from two pages counts under one name. Eight files, eight names
+  - `eventTitle`: English whatever the page's language, e.g. `Educational Guide, slides, Greek (PDF download)`, so a dashboard row has one title
+  - The guide link in each of the five Resources pages carries `data-goatcounter-click={d.event}` and `data-goatcounter-title={d.eventTitle}`. Nothing else on the link changes: same `href`, `download`, `type` and `hreflang`
+  - No script, dependency or setting is added. With JavaScript off or GoatCounter blocked the attributes are inert and the link is the plain download link it is today
+
 ## [0.15.0] - 2026-10-02
 
 ### Added
