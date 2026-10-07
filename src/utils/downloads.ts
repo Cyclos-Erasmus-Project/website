@@ -10,6 +10,10 @@ export interface Download {
   href: string
   type: string
   size: string
+  /** GoatCounter click event: names the file, so it is the same on every page that links it */
+  event: string
+  /** Title of the event's dashboard row, in English whatever the page's language */
+  eventTitle: string
 }
 
 /** Size of a file served from `public/`, read at build time so it cannot go stale */
@@ -48,6 +52,8 @@ export function withAvailableFiles<T extends { items: ResourceItem[] }>(categori
 /** Languages the guide has been translated into, besides English */
 const guideTranslations: Language[] = ['el', 'fr', 'ro']
 
+const englishLanguageNames = new Intl.DisplayNames('en', { type: 'language' })
+
 /** The Educational Guide: the page's language then English where a translation exists, English elsewhere */
 export function getGuideDownloads(lang: Language): Download[] {
   const t = useTranslations(lang)
@@ -67,7 +73,9 @@ export function getGuideDownloads(lang: Language): Download[] {
         langName: languages[fileLang],
         href: `${base}${path}`,
         type: 'PDF',
-        size: fileSize(path, lang)
+        size: fileSize(path, lang),
+        event: `download-educational-guide-${form}-${fileLang}`,
+        eventTitle: `Educational Guide, ${form}, ${englishLanguageNames.of(fileLang)} (PDF download)`
       }
     })
   )
