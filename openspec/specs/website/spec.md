@@ -1,7 +1,7 @@
 # website Specification
 
 ## Purpose
-TBD - created by archiving change add-static-website. Update Purpose after archive.
+The public website of the Erasmus+ CYCLOS (Cycling for Inclusion) project: a static, multilingual site that communicates the project's mission and progress, presents its partner organisations, publishes its news and shares its results and educational resources.
 
 ## Requirements
 
