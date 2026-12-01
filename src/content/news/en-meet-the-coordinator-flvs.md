@@ -4,7 +4,7 @@ date: 2026-08-01
 excerpt: "Every successful European project starts with strong leadership and a shared vision. We are proud to introduce FLVS (Fédérons Les Villes pour la Santé), the coordinator of the Erasmus+ CYCLOS project."
 lang: en
 image: ../../assets/news/meet-the-coordinator-flvs/flvs-coordinator.jpg
-imageAlt: "FLVS partner spotlight graphic: four cyclists ride across a cobbled square towards a belfry; beside them the Vivons en Forme logo, FLVS, Fédérons Les Villes pour la Santé, France, Saint-André-lez-Lille, and the CYCLOS logo with the EU co-funding mark"
+imageAlt: "FLVS partner spotlight graphic: cyclists ride across the Grand Place of Lille past the Goddess column; beside them the Vivons en Forme logo, FLVS, Fédérons Les Villes pour la Santé, France, Saint-André-lez-Lille, and the CYCLOS logo with the EU co-funding mark"
 ---
 
 Every successful European project starts with strong leadership and a shared vision. We are proud to introduce FLVS (Fédérons Les Villes pour la Santé), the coordinator of the Erasmus+ CYCLOS project.
