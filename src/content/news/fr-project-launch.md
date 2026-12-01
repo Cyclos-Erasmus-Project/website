@@ -4,6 +4,8 @@ date: 2025-09-01
 excerpt: "Le projet CYCLOS a officiellement débuté, réunissant quatre organisations partenaires de France, Roumanie, Autriche et Grèce pour promouvoir l'inclusion des jeunes par le vélo."
 lang: fr
 tags: ["lancement", "partenariat", "erasmus+"]
+image: ../../assets/news/project-launch/project-launch-fr.jpg
+imageAlt: "Lancement Officiel du Projet CYCLOS : graphique du projet CYCLOS avec le logo CYCLOS et les logos des quatre partenaires, FLVS, ASSOC, AFIS et CSSA"
 ---
 
 Le projet CYCLOS (Cycling for Inclusion) a officiellement été lancé, marquant le début d'un voyage passionnant de 30 mois pour promouvoir l'inclusion sociale des jeunes défavorisés à travers le cyclisme.

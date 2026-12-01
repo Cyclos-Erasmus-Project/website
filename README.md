@@ -159,7 +159,7 @@ News posts are Markdown files in the `news` content collection (`src/content/new
    date: 2026-06-30            # newest first; add a time (2026-06-30T12:00:00Z) to order posts of the same day
    excerpt: "One or two sentences shown on the list and used as the page's meta and Open Graph description."
    lang: en                    # en | fr | ro | de | el, matching the file prefix
-   image: ../../assets/news/first-project-meeting/photo-1.jpg   # optional, list and post image
+   image: ../../assets/news/first-project-meeting/photo-1.jpg   # list, homepage and post image; every post has one
    imageAlt: "What the image shows"                               # required when image is set
    author: "Name"              # optional
    tags: ["meeting", "partnership"]   # optional
@@ -167,7 +167,7 @@ News posts are Markdown files in the `news` content collection (`src/content/new
 
    Post body in Markdown...
    ```
-3. **Images** for a post go in `src/assets/news/<slug>/`. Reference them from `image` in the frontmatter, or in the body with a relative path, e.g. `![Partners at the meeting](../../assets/news/first-project-meeting/photo-2.jpg)`. Astro resizes them and converts them to WebP at build time, so add them at full size. Every image needs alt text.
+3. **Images** for a post go in `src/assets/news/<slug>/`. Reference them from `image` in the frontmatter, or in the body with a relative path, e.g. `![Partners at the meeting](../../assets/news/first-project-meeting/photo-2.jpg)`. Astro resizes them and converts them to WebP at build time, so add them at full size. Every image needs alt text. **Every post has an image** (shown on the news list, the homepage «Latest News» card and the post page). Where the partner supplied no graphic, create one in the style of the partner spotlight graphics: the CYCLOS logo and colours, the post title and the partner's name, never a photo, and nothing implying an event the post does not describe. A translated post takes its own image and alt text in its language.
 4. **Fewer than five languages:** a post appears on the news list of each language it has a file for. An **English** post also appears on every other language's list, marked as English, and is readable at that language's path in English, with a canonical link to the English page. A post in another language with no English version appears only in its own language. On a post page, the language switcher goes to the same post where it has a page, and otherwise to that language's news list.
 5. Run `npm run build`. A frontmatter error, a missing image or a missing `imageAlt` fails the build and names the file.
 

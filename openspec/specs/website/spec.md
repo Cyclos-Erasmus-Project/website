@@ -2,7 +2,9 @@
 
 ## Purpose
 TBD - created by archiving change add-static-website. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Homepage
 The website SHALL provide a homepage that communicates the CYCLOS project's purpose and enables navigation to all sections.
 
@@ -135,6 +137,12 @@ The website SHALL provide a news section for project updates and announcements, 
 - **WHEN** a user views a language's homepage
 - **THEN** the "Latest News" block shows the three newest posts of that language's news list, English fallback included
 - **AND** each links to its post page
+- **AND** each card shows the post's image with its alt text, and a placeholder icon only for a post with no image
+
+#### Scenario: Every news item has a graphic
+- **WHEN** a news item is published
+- **THEN** it has an image with alt text in its own language
+- **AND** where the partner supplied no graphic, the site creates one in the style of the partner spotlight graphics: the project logo and colours, the post title and the partner's name, never a photo, and nothing implying an event the post does not describe
 
 #### Scenario: Adding a post needs no code
 - **WHEN** an author adds a Markdown file `<lang>-<slug>.md` with valid frontmatter to `src/content/news/`
@@ -370,6 +378,10 @@ The website SHALL publish the project's LinkedIn posts as news posts, in the lan
 - **WHEN** the tracker has no actual posting date for a post
 - **THEN** the post takes its planned date, or the first day of its tracker period when it has none
 
+#### Scenario: Post date decided by the project
+- **WHEN** the project decides the date a post is published under, as for posts 5 and 6 (2026-10-01 and 2026-11-01)
+- **THEN** the post takes that date, and the news lists order it by that date, newest first
+
 #### Scenario: English post on every language
 - **WHEN** a published LinkedIn post exists only in English
 - **THEN** it appears on every language's news page, marked as English
@@ -430,4 +442,3 @@ The website SHALL record each click on an Educational Guide download link as an 
 #### Scenario: Page views unchanged
 - **WHEN** a visitor loads the resources page and clicks a download
 - **THEN** the page view is still sent once, and the click adds no page view
-

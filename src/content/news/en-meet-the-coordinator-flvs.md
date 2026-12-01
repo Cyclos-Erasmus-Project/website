@@ -3,6 +3,8 @@ title: "🌍 Meet the CYCLOS Coordinator: FLVS (France)"
 date: 2026-08-01
 excerpt: "Every successful European project starts with strong leadership and a shared vision. We are proud to introduce FLVS (Fédérons Les Villes pour la Santé), the coordinator of the Erasmus+ CYCLOS project."
 lang: en
+image: ../../assets/news/meet-the-coordinator-flvs/flvs-coordinator.jpg
+imageAlt: "FLVS coordinator graphic: the CYCLOS logo, the title Meet the CYCLOS Coordinator: FLVS (France), the name FLVS with its full name, Fédérons Les Villes pour la Santé, and the FLVS Vivons en Forme (VIF) logo"
 ---
 
 Every successful European project starts with strong leadership and a shared vision. We are proud to introduce FLVS (Fédérons Les Villes pour la Santé), the coordinator of the Erasmus+ CYCLOS project.
