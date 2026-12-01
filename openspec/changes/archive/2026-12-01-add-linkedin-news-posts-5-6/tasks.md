@@ -12,6 +12,8 @@
 
 - [x] 3.1 Create the FLVS graphic in `src/assets/news/meet-the-coordinator-flvs/flvs-coordinator.jpg` and the five project-launch graphics in `src/assets/news/project-launch/project-launch-<lang>.jpg`; look at each one: no photo, no event, title and partner names correct
 - [x] 3.2 `en-meet-the-coordinator-flvs.md` gains `image` and `imageAlt`; each `<lang>-project-launch.md` gains its own `image` and an `imageAlt` in its language, built from its title; no other line of these files changes
+- [x] 3.3 Replace the FLVS graphic with the approved partner spotlight graphic (2026-12-01), re-encoded as JPEG without metadata at most 1400 px, and set its `imageAlt` to the alt text supplied with it
+- [x] 3.4 Project-launch graphics: replace the Erasmus+ logo with the EU emblem (cropped from `public/images/flag-erasmus.png`) and "Co-funded by" / "the European Union" in two lines; nothing else changes
 
 ## 4. Homepage cards (requirement 7, added 2026-12-01)
 

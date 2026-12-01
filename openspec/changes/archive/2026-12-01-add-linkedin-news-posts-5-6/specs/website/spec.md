@@ -45,7 +45,7 @@ The website SHALL provide a news section for project updates and announcements, 
 #### Scenario: Every news item has a graphic
 - **WHEN** a news item is published
 - **THEN** it has an image with alt text in its own language
-- **AND** where the partner supplied no graphic, the site creates one in the style of the partner spotlight graphics: the project logo and colours, the post title and the partner's name, never a photo, and nothing implying an event the post does not describe
+- **AND** where the partner supplied no graphic, the site creates one in the style of the partner spotlight graphics: the project logo and colours, the post title and the partner's name, never a photo unless the project decides otherwise for a graphic (as for the FLVS coordinator graphic, 2026-12-01), and nothing implying an event the post does not describe; created graphics carry the EU emblem with "Co-funded by the European Union"
 
 #### Scenario: Adding a post needs no code
 - **WHEN** an author adds a Markdown file `<lang>-<slug>.md` with valid frontmatter to `src/content/news/`
