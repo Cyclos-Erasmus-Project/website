@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No changes yet.
 
+## [0.17.0] - 2026-12-01
+
+### Added
+- **Publish CYCLOS LinkedIn posts 5 (Partner Spotlight #4, Computer Solutions SA) and 6 (From Vision to Action, Training for Inclusion) as English news on every language's news page; every news item now has a graphic, and the homepage Latest News cards show it**
+  - Two English posts in `src/content/news/`, text verbatim from the partner's message (saved as `docs/2026-11-30-giannakopoulou-posts-5-and-6.md` in the requester's workspace). As for posts 1 to 4, the first line (emoji kept) is the title and the rest is the body. Post 6's check-mark lines become a list with their semicolons kept, and post 5's hashtags are the last line
+  - `en-partner-spotlight-cssa.md`: "🚴 CYCLOS Partner Spotlight #4: Computer Solutions SA (Greece)", dated 2026-10-01
+  - `en-training-for-inclusion.md`: "🚴 From Vision to Action: Training for Inclusion", dated 2026-11-01, so it tops every news list
+  - An excerpt for each post, taken from its own text (its first sentence after the heading line)
+  - Each post's graphic as its list image: re-encoded as JPEG without metadata, at most 1400 px on the long side, in `src/assets/news/<slug>/`, with alt text describing it
+
 ## [0.16.0] - 2026-10-07
 
 ### Added
